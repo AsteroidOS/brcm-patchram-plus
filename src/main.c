@@ -797,6 +797,11 @@ proc_patchram()
 		read_event(uart_fd, buffer);
 	}
 
+	/* The last record restarts the chip on its new firmware. A reset sent
+	 * before it is up is lost. */
+	usleep(250000);
+	tcflush(uart_fd, TCIFLUSH);
+
 	if (use_baudrate_for_download) {
 		cfsetospeed(&termios, B115200);
 		cfsetispeed(&termios, B115200);
